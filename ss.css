@@ -1,0 +1,36 @@
+/* Small Seeds - concept. Brief: warm, gentle, growing. Idea: a seed that grows as you scroll (programs = growth stages). Direction: playful illustrated, calm enough for parents to trust. */
+:root{--cream:#FBF4E4;--paper:#FFFBF1;--leaf:#2F7A4B;--leaf-d:#17432D;--leaf-l:#DCEFD3;--sun:#F2B824;--sun-l:#FFF0C2;--soil:#4A3326;--coral:#E8664F;--sky:#CFE8EF;--ink:#23301F;--mute:#66705F;--line:rgba(35,48,31,.14);
+--r:22px;--ease:cubic-bezier(.22,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--fd:'Bricolage Grotesque','Fredoka',system-ui,sans-serif;--fb:'Nunito Sans','Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--sun);color:var(--soil)}
+a{color:inherit}img,svg{display:block;max-width:100%}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.04;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font:800 12px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
+.mark{background:linear-gradient(transparent 58%,var(--sun) 58% 92%,transparent 92%);padding:0 .08em;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:800 16px/1 var(--fb);padding:16px 26px;border-radius:999px;border:2px solid var(--leaf-d);background:var(--leaf-d);color:#fff;text-decoration:none;cursor:pointer;transition:transform .3s var(--spring),box-shadow .3s var(--ease),background .2s;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(0,0,0,.14)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.btn.sun{background:var(--sun);color:var(--soil);border-color:var(--soil)}.btn.ghost{background:transparent;color:var(--leaf-d);box-shadow:none}.btn.sm{padding:11px 18px;font-size:14px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,244,228,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px var(--fd);letter-spacing:-.03em;color:var(--leaf-d)}
+.logo svg{width:34px;height:34px}.nav .links{display:flex;gap:6px;margin-left:auto}
+.nav .links a{font-weight:700;font-size:15px;text-decoration:none;padding:9px 13px;border-radius:999px;color:var(--soil);transition:background .2s}.nav .links a:hover{background:var(--leaf-l)}
+.nav .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;margin-left:auto;background:none;border:2px solid var(--leaf-d);border-radius:12px;width:44px;height:44px;font-size:20px;cursor:pointer}
+@media(max-width:900px){.nav .links,.nav .btn.cta{display:none}.burger{display:block}.nav.open .links{display:flex;position:absolute;top:68px;left:0;right:0;flex-direction:column;background:var(--cream);padding:14px 24px 22px;border-bottom:1px solid var(--line)}}
+.reveal{opacity:1;transform:none}.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.js .reveal.in{opacity:1;transform:none}
+.tag{display:inline-block;font:800 11px/1 var(--fb);letter-spacing:.08em;text-transform:uppercase;background:var(--sun-l);color:var(--soil);border:1.5px dashed var(--soil);padding:6px 10px;border-radius:999px}
+.card{background:var(--paper);border:2px solid var(--soil);border-radius:var(--r);box-shadow:0 6px 0 rgba(74,51,38,.18)}
+.field{display:grid;gap:6px}.field label{font:800 13px var(--fb);letter-spacing:.04em;color:var(--soil)}
+.field input,.field select,.field textarea{font:600 16px var(--fb);padding:14px 16px;border:2px solid var(--soil);border-radius:14px;background:#fff;color:var(--ink);width:100%}
+.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--sun);outline-offset:1px}
+.field .err{color:#B33A25;font-size:13px;font-weight:700;display:none}.field.bad input,.field.bad select{border-color:#B33A25}.field.bad .err{display:block}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;background:#25D366;color:#073B1B;border:2px solid #073B1B;border-radius:999px;padding:13px 18px;font:800 15px var(--fb);text-decoration:none;display:flex;gap:8px;align-items:center;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:transform .3s var(--spring)}.wa:hover{transform:translateY(-3px)}
+.foot{background:var(--leaf-d);color:#EAF4DD;padding:64px 0 28px;position:relative}
+.foot a{color:#EAF4DD}.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px}.foot h4{font-size:15px;margin-bottom:12px;color:var(--sun)}
+.foot small{display:block;margin-top:40px;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;opacity:.75;font-size:13px}
+@media(max-width:760px){.foot .cols{grid-template-columns:1fr}.wa span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
